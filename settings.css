@@ -1,0 +1,52 @@
+.aliigo-settings {
+	max-width: 760px;
+	color: #173c39;
+}
+.aliigo-settings .aliigo-banner {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	flex-wrap: wrap;
+	margin-top: 16px;
+	padding: 26px;
+	border-radius: 12px 12px 0 0;
+	background: #003232;
+	color: #f9f8ef;
+}
+.aliigo-settings .aliigo-banner > div { flex: 1 1 350px; }
+.aliigo-settings .aliigo-banner h2 {
+	color: inherit;
+	margin: 12px 0 6px;
+	font-size: 23px;
+	line-height: 1.2;
+}
+.aliigo-settings .aliigo-banner p { margin: 0; color: #daeee7; }
+.aliigo-settings .aliigo-status {
+	display: inline-block;
+	border-radius: 20px;
+	padding: 3px 11px;
+	color: #003232;
+	background: #a4e1c4;
+	font-weight: 600;
+}
+.aliigo-settings .aliigo-banner a {
+	color: #fff;
+	text-underline-offset: 4px;
+	font-weight: 600;
+}
+.aliigo-settings section {
+	background: white;
+	border: 1px solid #d5dfdc;
+	border-top: none;
+	padding: 20px 26px;
+}
+.aliigo-settings section:last-child { border-radius: 0 0 12px 12px; }
+.aliigo-settings section h2 { font-size: 17px; color: #003232; margin: 0 0 10px; }
+.aliigo-settings label { display: block; font-weight: 600; margin-bottom: 6px; }
+.aliigo-settings input[type="text"] { width: 100%; max-width: 100%; font-family: monospace; }
+.aliigo-settings .submit { margin: 0; padding: 14px 0; }
+.aliigo-settings .button-primary { background: #006451; border-color: #006451; }
+.aliigo-settings .button-primary:hover { background: #003232; }
+@media (max-width: 520px) {
+	.aliigo-settings .aliigo-banner, .aliigo-settings section { padding: 18px; }
+}
