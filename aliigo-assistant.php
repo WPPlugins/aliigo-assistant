@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Aliigo Assistant
  * Plugin URI: https://aliigo.com/
- * Description: Install your existing Aliigo assistant on public pages, including WooCommerce shop and product pages.
- * Version: 1.2.0
+ * Description: Requires a paid Aliigo subscription. This free plugin adds your AI assistant to WordPress pages and WooCommerce stores.
+ * Version: 1.2.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Horchata Labs
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIIGO_ASSISTANT_VERSION', '1.2.0' );
+define( 'ALIIGO_ASSISTANT_VERSION', '1.2.1' );
 
 function aliigo_assistant_valid_key( $key ) {
 	return is_string( $key ) && preg_match( '/\A[a-f0-9]{32}(?:[a-f0-9]{8})?\z/i', $key );
@@ -60,17 +60,29 @@ function aliigo_assistant_settings_page() {
 	}
 	$settings = get_option( 'aliigo_assistant', array() );
 	$spanish  = 'es' === substr( determine_locale(), 0, 2 );
-	$enabled  = '1' === ( $settings['enabled'] ?? '' ) && aliigo_assistant_valid_key( $settings['key'] ?? '' );
+	$has_key  = aliigo_assistant_valid_key( $settings['key'] ?? '' );
+	$enabled  = '1' === ( $settings['enabled'] ?? '' ) && $has_key;
 	?>
 	<div class="wrap aliigo-settings">
 		<h1><?php esc_html_e( 'Aliigo Assistant', 'aliigo-assistant' ); ?></h1>
 		<div class="aliigo-banner">
 			<div>
 				<span class="aliigo-status"><?php echo $enabled ? esc_html__( 'Enabled on public pages', 'aliigo-assistant' ) : esc_html__( 'Off', 'aliigo-assistant' ); ?></span>
-				<h2><?php esc_html_e( 'Install your assistant', 'aliigo-assistant' ); ?></h2>
-				<p><?php esc_html_e( 'Manage your assistant’s answers, appearance, languages and staff handoff in Aliigo.', 'aliigo-assistant' ); ?></p>
+				<?php if ( $has_key ) : ?>
+					<h2><?php esc_html_e( 'Manage your assistant', 'aliigo-assistant' ); ?></h2>
+					<p><?php esc_html_e( 'Manage your assistant’s answers, appearance, languages and staff handoff in Aliigo. Manage your paid subscription under Billing.', 'aliigo-assistant' ); ?></p>
+				<?php else : ?>
+					<h2><?php esc_html_e( 'Paid Aliigo subscription required', 'aliigo-assistant' ); ?></h2>
+					<p><?php esc_html_e( 'This plugin is free to install. Choose and pay for a monthly plan under Billing in your Aliigo dashboard.', 'aliigo-assistant' ); ?></p>
+				<?php endif; ?>
+				<div class="aliigo-links">
+					<?php if ( ! $has_key ) : ?>
+						<a class="aliigo-plans" href="<?php echo esc_url( $spanish ? 'https://aliigo.com/es/precios' : 'https://aliigo.com/en/pricing' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View plans and pricing', 'aliigo-assistant' ); ?> ↗</a>
+						<a href="<?php echo esc_url( $spanish ? 'https://aliigo.com/es/registro' : 'https://aliigo.com/en/signup' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Create an account', 'aliigo-assistant' ); ?> ↗</a>
+					<?php endif; ?>
+					<a href="<?php echo esc_url( $spanish ? 'https://aliigo.com/es/panel/configuracion-inicial' : 'https://aliigo.com/en/dashboard/setup' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Aliigo setup', 'aliigo-assistant' ); ?> ↗</a>
+				</div>
 			</div>
-			<a href="<?php echo esc_url( $spanish ? 'https://aliigo.com/es/panel/configuracion-inicial' : 'https://aliigo.com/en/dashboard/setup' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Aliigo setup', 'aliigo-assistant' ); ?> ↗</a>
 		</div>
 		<form action="options.php" method="post">
 			<?php settings_fields( 'aliigo_assistant' ); ?>

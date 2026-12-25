@@ -34,6 +34,23 @@
 	text-underline-offset: 4px;
 	font-weight: 600;
 }
+.aliigo-settings .aliigo-links {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	margin-top: 16px;
+}
+.aliigo-settings .aliigo-links a { padding: 9px 0; }
+.aliigo-settings .aliigo-links .aliigo-plans {
+	background: #a4e1c4;
+	color: #003232;
+	padding: 10px 14px;
+	border-radius: 6px;
+	text-decoration: none;
+}
+.aliigo-settings .aliigo-plans:hover { background: #d7f6e8; }
+.aliigo-settings .aliigo-links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .aliigo-settings section {
 	background: white;
 	border: 1px solid #d5dfdc;

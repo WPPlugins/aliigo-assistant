@@ -4,21 +4,25 @@ Tags: ai assistant, chatbot, customer support, woocommerce
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Install your existing Aliigo assistant on public WordPress pages, including WooCommerce shop and product pages.
+Requires a paid Aliigo subscription. This free plugin adds your AI assistant to WordPress pages and WooCommerce stores.
 
 == Description ==
 
+**A paid Aliigo subscription is required to use the assistant.** The WordPress plugin is free to install. [View plans and pricing](https://aliigo.com/en/pricing) or [create an Aliigo account](https://aliigo.com/en/signup).
+
 Aliigo Assistant adds one floating chat widget to your site. Paste your public embed key and enable the widget in Settings > Aliigo. Visitors choose when to open it and what to ask.
 
-Use [Aliigo](https://aliigo.com/) to manage your business information, answers, languages, appearance and staff handoff. The plugin is free. The hosted service requires an Aliigo account, a configured assistant and an eligible subscription. See [Aliigo plans](https://aliigo.com/en/pricing).
+Use [Aliigo](https://aliigo.com/) to manage your business information, answers, languages, appearance and staff handoff.
 
 WooCommerce is optional. The same installation works on a standard WordPress website and a WooCommerce store. The plugin does not synchronize products or inventory, access orders, edit the cart or process payments.
 
 == Installation ==
+
+You need a paid Aliigo subscription. If you already have one, use your existing account. Otherwise, [compare plans](https://aliigo.com/en/pricing) and activate a plan under Billing in your Aliigo dashboard.
 
 1. Install and activate Aliigo Assistant. A fresh installation starts with the widget off.
 2. In Aliigo Setup, approve the site domain and copy the public embed-key value. Remove any earlier Aliigo snippet from your site.
@@ -27,6 +31,10 @@ WooCommerce is optional. The same installation works on a standard WordPress web
 5. To stop loading the widget, clear the checkbox and save, or deactivate the plugin. Clear page caches after changes. Deletion removes the current site's saved settings. Manage the subscription separately in Aliigo.
 
 == Frequently Asked Questions ==
+
+= What does it cost and where do I pay? =
+
+The plugin is free to install. The assistant requires a paid Aliigo subscription. [Check current prices](https://aliigo.com/en/pricing) and pay for your monthly plan in the Aliigo dashboard under Billing. Installing the plugin does not start a subscription.
 
 = Do I need WooCommerce or another plugin? =
 
@@ -55,6 +63,9 @@ Review your privacy notice and consent requirements before enabling the widget. 
 [Terms of use](https://aliigo.com/en/legal/terms-of-use) | [Privacy policy](https://aliigo.com/en/legal/privacy)
 
 == Changelog ==
+
+= 1.2.1 =
+* Clarified the paid subscription requirement before installation and added pricing and account links in Settings > Aliigo.
 
 = 1.2.0 =
 * Simplified setup to one public embed key and an enable option for WordPress and WooCommerce.
